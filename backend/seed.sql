@@ -16,6 +16,7 @@ CREATE TABLE IF NOT EXISTS `Products` (
   `price` FLOAT NOT NULL,
   `stock` INT NOT NULL,
   `imageUrl` VARCHAR(255) DEFAULT NULL,
+  `categoryId` INT DEFAULT NULL,
   `isActive` TINYINT(1) DEFAULT 1,
   `createdAt` DATETIME NOT NULL,
   `updatedAt` DATETIME NOT NULL,
@@ -31,22 +32,6 @@ CREATE TABLE IF NOT EXISTS `Categories` (
   `updatedAt` DATETIME NOT NULL,
   PRIMARY KEY (`id`),
   UNIQUE KEY `name` (`name`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
-
-CREATE TABLE IF NOT EXISTS `Users` (
-  `id` INT NOT NULL AUTO_INCREMENT,
-  `name` VARCHAR(255) NOT NULL,
-  `lastName` VARCHAR(255) NOT NULL,
-  `email` VARCHAR(255) NOT NULL,
-  `password` VARCHAR(255) NOT NULL,
-  `age` SMALLINT NOT NULL,
-  `role` ENUM('admin', 'customer') DEFAULT 'customer',
-  `isActive` TINYINT(1) DEFAULT 0,
-  `refreshToken` VARCHAR(255) DEFAULT NULL,
-  `createdAt` DATETIME NOT NULL,
-  `updatedAt` DATETIME NOT NULL,
-  PRIMARY KEY (`id`),
-  UNIQUE KEY `email` (`email`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 INSERT INTO `Products` (

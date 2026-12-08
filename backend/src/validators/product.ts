@@ -1,17 +1,14 @@
-import { body, param } from "express-validator";
-
-export const createProductValidator = [
-    body('name').isString().notEmpty({ ignore_whitespace: true }).withMessage('name is required'),
-    body('description').isString().notEmpty({ ignore_whitespace: true }).withMessage('description is required'),
-    body('price').not().isArray().isFloat({ min: 0 }).withMessage('invalid price'),
-    body('stock').not().isArray().isInt({ min: 0 }).withMessage('invalid stock'),
-];
-
-export const updateProductValidator = [
-    body('name').optional().isString().notEmpty({ ignore_whitespace: true }).withMessage('invalid name'),
-    body('description').optional().isString().notEmpty({ ignore_whitespace: true }).withMessage('invalid description'),
-    body('price').optional().not().isArray().isFloat({ min: 0 }).withMessage('invalid price'),
-    body('stock').optional().not().isArray().isInt({ min: 0 }).withMessage('invalid stock'),
-];
+import { param, query } from "express-validator";
 
 export const productIdValidator = param('id').isInt({ min: 1 }).withMessage('invalid product id');
+
+export const productFiltersValidator = [
+    query('search').optional().isString().isLength({ max: 100 }).withMessage('search must be up to 100 characters'),
+    query('minPrice').optional().isFloat({ min: 0 }).withMessage('invalid minimum price'),
+    query('maxPrice').optional().isFloat({ min: 0 }).withMessage('invalid maximum price'),
+    query('maxPrice').custom((value, { req }) => {
+        const minPrice = req.query?.minPrice;
+        if (value === undefined || minPrice === undefined) return true;
+        return Number(value) >= Number(minPrice);
+    }).withMessage('maximum price must be greater than or equal to minimum price'),
+];

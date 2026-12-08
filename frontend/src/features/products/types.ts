@@ -13,3 +13,9 @@ export interface ProductsResponse {
   limit: number
   count: number
 }
+
+export interface ProductFilters {
+  search: string
+  minPrice?: number
+  maxPrice?: number
+}

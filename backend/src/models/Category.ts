@@ -1,5 +1,5 @@
 import { DataTypes, type Model } from "sequelize";
-import sequelizeConnection from '../conf/sequelize.connection.ts'
+import sequelizeConnection from '../conf/sequelize.connection'
 
 const sequelize = sequelizeConnection.getSequelize()
 

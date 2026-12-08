@@ -1,5 +1,5 @@
 import { Model, DataTypes } from "sequelize";
-import sequelizeConnection from "../conf/sequelize.connection.ts";
+import sequelizeConnection from "../conf/sequelize.connection";
 
 const sequelize = sequelizeConnection.getSequelize();
 interface IProduct extends Model {
@@ -9,8 +9,7 @@ interface IProduct extends Model {
     price: number,
     stock: number,
     imageUrl: string,
-    //TODO: add categoryId and brandId
-    // categoryId: number,
+    categoryId: number | null,
     isActive: boolean,
     createdAt: Date,
     updatedAt: Date
@@ -40,10 +39,10 @@ const Product = sequelize.define<IProduct>(
             type: DataTypes.INTEGER,
             allowNull: false,   
         },
-        // categoryId:{
-        //     type: DataTypes.INTEGER,
-        //     allowNull: false,
-        // },
+        categoryId:{
+            type: DataTypes.INTEGER,
+            allowNull: true,
+        },
         imageUrl: {
             type: DataTypes.STRING,
             allowNull: true,

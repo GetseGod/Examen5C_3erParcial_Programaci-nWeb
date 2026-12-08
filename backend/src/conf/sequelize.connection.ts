@@ -1,4 +1,3 @@
-import { readFileSync } from "node:fs";
 import { Sequelize } from "sequelize";
 import dotenv from "dotenv";
 
@@ -35,5 +34,4 @@ export class SequelizeConnection {
 }
 
 const sequelizeConnection = new SequelizeConnection();
-
 export default sequelizeConnection;
