@@ -7,6 +7,7 @@ import { generateSixDigitCode } from "../utils/generateCode.util"
 export class OfferRoutes {
     static get router(): Router {
         const router = Router()
+        // Inyecta el generador para mantenerlo sustituible en pruebas.
         const offerController = new OfferController(generateSixDigitCode)
 
         router.get("/", offerController.getOffers)

@@ -13,6 +13,7 @@ export function OfferSection({ offers, isLoading, hasError }: OfferSectionProps)
         Cupones disponibles
       </h2>
       {isLoading && <p role="status">Cargando cupones…</p>}
+      {/* El error y el estado vacío se muestran aquí sin ocultar el catálogo. */}
       {!isLoading && hasError && (
         <p role="alert" className="text-red-700">No se pudieron cargar los cupones.</p>
       )}

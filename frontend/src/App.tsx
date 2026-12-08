@@ -54,6 +54,7 @@ function App() {
     }
   }, [page, filters])
 
+  // Carga cupones de forma independiente para no bloquear el catálogo si falla la API.
   useEffect(() => {
     let ignoreResult = false
 

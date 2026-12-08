@@ -1,5 +1,6 @@
 import { body } from "express-validator"
 
+// Valida los campos del POST: nombre recortado y descuento entero entre 1 y 100.
 export const createOfferValidator = [
     body("name")
         .isString().withMessage("name must be a string").bail()

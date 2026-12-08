@@ -28,6 +28,7 @@ const Offer = sequelize.define<OfferI>("Offer", {
             len: [1, 255]
         }
     },
+    // MySQL mantiene este código único también después de marcar una oferta como usada.
     code: {
         type: DataTypes.STRING(6),
         allowNull: false,
@@ -45,6 +46,7 @@ const Offer = sequelize.define<OfferI>("Offer", {
             isInt: true
         }
     },
+    // Toda oferta nueva queda disponible.
     isUsed: {
         type: DataTypes.BOOLEAN,
         allowNull: false,
@@ -54,6 +56,7 @@ const Offer = sequelize.define<OfferI>("Offer", {
     timestamps: true,
     hooks: {
         beforeValidate: (offer) => {
+            // Quita espacios externos antes de validar y guardar el nombre.
             if (typeof offer.name === "string") offer.name = offer.name.trim()
         }
     }

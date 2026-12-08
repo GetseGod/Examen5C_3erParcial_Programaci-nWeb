@@ -1,13 +1,14 @@
 import type { Request, Response } from "express"
 import { UniqueConstraintError } from "sequelize"
 import { Offer } from "../models"
-import { generateSixDigitCode } from "../utils/generateCode.util"
 
 type CodeGenerator = () => string
 
 export class OfferController {
-    constructor(private readonly codeGenerator: CodeGenerator) {}
+    // Guarda el generador como privado; CodeGenerator devuelve un string y readonly evita reemplazarlo.
+    constructor(private readonly codeGenerator: CodeGenerator) {} //
 
+    // Devuelve solo ofertas disponibles y las ordena por id ascendente.
     public getOffers = async (_req: Request, res: Response) => {
         try {
             const offers = await Offer.findAll({
@@ -23,6 +24,7 @@ export class OfferController {
         }
     }
 
+    // El servidor genera el código y establece el estado inicial de la oferta.
     public createOffer = async (req: Request, res: Response) => {
         try {
             const offer = await Offer.create({
